@@ -38,8 +38,12 @@ _SEVERITY_MAP: dict[str, str] = {
 def _normalize(finding: Any) -> dict:
     """Accept both dataclass instances and plain dicts."""
     if isinstance(finding, dict):
-        return finding
-    return asdict(finding)
+        f = dict(finding)
+    else:
+        f = asdict(finding)
+    if "pattern_name" not in f and "name" in f:
+        f["pattern_name"] = f["name"]
+    return f
 
 
 def _build_rule(f: dict) -> dict:
